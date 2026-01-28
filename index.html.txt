@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>💘 A Surprise</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: white;
+      color: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .container {
+      max-width: 90%;
+      animation: fade 0.6s ease;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .yes { background: #ff5c8a; color: white; }
+    .no { background: #eee; }
+    .small {
+      font-size: 14px;
+      opacity: 0.7;
+      margin-top: 10px;
+    }
+    img, video {
+      max-width: 90%;
+      margin-top: 20px;
+      border-radius: 12px;
+      animation: fade 1s ease;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body onclick="handleScreenClick()">
+
+<audio id="bgm" src="music.mp3" loop></audio>
+
+<div class="container" id="app"></div>
+
+<script>
+let step = 0;
+let started = false;
+let photoIndex = 0;
+
+const photos = ["photo1.jpg", "photo2.jpg", "photo3.jpg"]; // ADD MORE IF YOU WANT
+
+const app = document.getElementById("app");
+const music = document.getElementById("bgm");
+
+function playMusic() {
+  if (!started) {
+    music.play().catch(()=>{});
+    started = true;
+  }
+}
+
+function render(html) {
+  app.innerHTML = html;
+}
+
+function screen1() {
+  render(`
+    <h2>Do you wanna see a surprise?</h2>
+    <button class="yes" onclick="event.stopPropagation(); playMusic(); screenYes()">Yes 🙂</button>
+    <button class="no" onclick="event.stopPropagation(); screenNo()">No 🙄</button>
+  `);
+}
+
+function screenNo() {
+  render(`
+    <h2>HOW DARE YOU???</h2>
+    <p>Excuse me?? Try again.</p>
+    <button onclick="event.stopPropagation(); screen1()">🔁 Go back</button>
+  `);
+}
+
+function screenYes() {
+  render(`
+    <h2>Good choice.</h2>
+    <p>You may proceed.</p>
+    <p class="small">Click anywhere</p>
+  `);
+  step = 1;
+}
+
+function handleScreenClick() {
+  if (step === 1) {
+    render(`
+      <h2>Will you be my Valentine? 💗</h2>
+      <button class="yes" onclick="event.stopPropagation(); screenValYes()">Yes 💕</button>
+      <button class="no" onclick="event.stopPropagation(); screenValNo()">No 😐</button>
+    `);
+    step = 0;
+  }
+}
+
+function screenValNo() {
+  render(`
+    <h2>Absolutely not.</h2>
+    <p>Wrong answer.</p>
+    <button onclick="event.stopPropagation(); screenYes()">🔁 Go back</button>
+  `);
+}
+
+function screenValYes() {
+  render(`
+    <h2>Good boy. 😌💘</h2>
+    <button onclick="event.stopPropagation(); rollerA()">🎁 See your surprise</button>
+  `);
+}
+
+function rollerA() {
+  render(`
+    <p>I joke a lot.<br>But this part is real.</p>
+    <button onclick="event.stopPropagation(); rollerB()">next</button>
+  `);
+}
+
+function rollerB() {
+  render(`
+    <p>You drive me crazy.<br>But somehow… in the best way.</p>
+    <button onclick="event.stopPropagation(); rollerC()">next</button>
+  `);
+}
+
+function rollerC() {
+  render(`
+    <p>You make ordinary days feel special.<br>And I’m really grateful for you.</p>
+    <button onclick="event.stopPropagation(); rollerPhotos()">next</button>
+  `);
+}
+
+function rollerPhotos() {
+  if (photoIndex < photos.length) {
+    render(`
+      <p>Some of my favourite moments with you.</p>
+      <img src="${photos[photoIndex]}">
+      <button onclick="event.stopPropagation(); rollerPhotos()">next</button>
+    `);
+    photoIndex++;
+  } else {
+    render(`
+      <video src="video1.mp4" controls autoplay muted></video>
+      <button onclick="event.stopPropagation(); finalScreen()">next</button>
+    `);
+  }
+}
+
+function finalScreen() {
+  render(`
+    <h2>Happy Valentine’s Day ❤️</h2>
+    <p>I choose you. Every day.</p>
+  `);
+}
+
+screen1();
+</script>
+
+</body>
+</html>
